@@ -1,0 +1,58 @@
+name: Build APK
+# Builds the APK only when native code changes. Studio/pack changes are delivered over the air instead.
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'build.gradle', 'settings.gradle', 'gradle.properties', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Signing key
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::أضف السر KEYSTORE_PASSWORD في Settings > Secrets and variables > Actions" | tee -a build.log
+            exit 1
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/release.jks.enc -out "$RUNNER_TEMP/release.jks" -pass env:KEYSTORE_PASSWORD
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: stickerstudio
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleRelease 2>&1 | tee -a build.log
+      - name: Rename
+        run: cp app/build/outputs/apk/release/app-release.apk StickerStudio.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: StickerStudio-apk, path: StickerStudio.apk }
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ github.run_number }}" StickerStudio.apk \
+            --title "Sticker Studio v1.0.${{ github.run_number }}" \
+            --notes "ثبّت StickerStudio.apk على أندرويد. تحديثات الأداة والحزم تصل تلقائيًا داخل التطبيق بدون تنزيل APK جديد." \
+            --latest
+      - name: Publish build log to ci-logs branch
+        if: always()
+        run: |
+          mkdir -p /tmp/ci && touch build.log
+          { echo "run=${{ github.run_number }} status=${{ job.status }} sha=${{ github.sha }}"; tail -c 60000 build.log; } > /tmp/ci/latest.log
+          cd /tmp/ci && git init -q -b ci-logs && git add latest.log
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "build ${{ github.run_number }}: ${{ job.status }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs

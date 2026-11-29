@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="min-apk" content="1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو ملصقات واتساب</title>
+<style>
+:root{color-scheme:dark;--bg:#0c120e;--panel:#151e18;--panel2:#1b261f;--line:#2c3a31;--line2:#3d5044;--g:#25d366;--g2:#1fb457;--muted:#a7b8ad;--warn:#f0c45a;--bad:#ff8080;--tx:#eef6f0}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1100px 560px at 50% -180px,#1f3a2b,transparent),var(--bg);color:var(--tx);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:1000px;margin:auto;padding:14px 16px 70px}
+.hero{text-align:center;padding:16px 0 4px}.hero .logo{font-size:40px}.hero h1{font-size:clamp(24px,5.5vw,36px);margin:4px 0}
+.hero p{color:var(--muted);max-width:700px;margin:6px auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{font-size:12px;border:1px solid var(--line2);background:var(--panel);padding:2px 10px;border-radius:99px;color:#cfe3d6}
+.panel{background:#151e18f2;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.panel h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--g);color:#05290f;font-size:14px;font-weight:800;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.drop{display:block;border:2px dashed #46604f;background:#101913;border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;line-height:1.7;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--g);background:#13231a}.drop strong{display:block;color:var(--g);font-size:16px}.drop span{font-size:12px;color:var(--muted)}.drop input{display:none}
+body.dragging .drop{border-color:var(--g)}
+.hint{font-size:13px;color:var(--muted);line-height:1.8;margin:8px 0}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.lbl{font-weight:700;font-size:13px;color:#d8e8dd}
+input[type=text],input[type=number],select{width:100%;background:#0e1511;border:1px solid #3b4c40;border-radius:10px;padding:10px 11px;color:#fff;font:inherit;min-width:0}
+input[type=color]{width:100%;height:42px;border:1px solid #3b4c40;border-radius:10px;background:#0e1511;padding:3px}
+input[type=range]{width:100%;accent-color:var(--g)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .grow{flex:1;min-width:120px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.check input{width:18px;height:18px;accent-color:var(--g)}
+.btn{border:0;border-radius:11px;background:var(--g);color:#05290f;font-weight:800;font-size:15px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.btn:hover{background:var(--g2)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:#243129;color:#e8f4ec;border:1px solid #3d5044}.btn.sec:hover{background:#2c3b31}.btn.small{padding:7px 11px;font-size:13px;border-radius:9px}.btn.danger{background:#3a1f1f;color:#ffd2d2;border:1px solid #6a3434}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{white-space:pre-wrap;background:#0e1511;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#cfe8d5;margin-top:12px;font-size:14px}
+.progress{height:7px;background:#28342c;border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),#7ef0a8);transition:width .2s}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.stats{font-size:13px;color:var(--muted)}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;margin-top:10px}
+.card{all:unset;cursor:pointer;background:#0f1612;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;min-width:0;display:block;transition:.12s}.card:hover,.card:focus-visible{border-color:var(--g);transform:translateY(-1px)}
+.thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(#27302a 0 25%,#1c241f 0 50%) 0/14px 14px;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;top:4px;right:4px;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#000a;color:#fff}.badge.video{background:#1565c0dd}.badge.anim{background:#8e24aadd}
+.snd{position:absolute;bottom:4px;left:4px;font-size:12px;background:#000b;border-radius:6px;padding:0 4px}.dur{position:absolute;bottom:4px;right:4px;font-size:10px;background:#000b;border-radius:6px;padding:0 5px}
+.card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;margin-top:5px}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:14px;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.styleWrap{display:grid;grid-template-columns:1fr 230px;gap:16px;align-items:start}
+@media(max-width:700px){.styleWrap{grid-template-columns:1fr}.pvBox{order:-1}}
+.pvBox{text-align:center}.pv{width:220px;max-width:100%;aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:repeating-conic-gradient(#2a332d 0 25%,#1e2621 0 50%) 0/18px 18px}
+.pvBg{display:flex;gap:6px;justify-content:center;margin-top:6px}.pvBg button{width:22px;height:22px;border-radius:50%;border:1px solid #5a6d60;cursor:pointer}
+.note{border-right:3px solid var(--warn);padding:10px 12px;background:#2a2416;border-radius:8px;color:#f6ead0;line-height:1.85;font-size:14px;margin:10px 0}
+.note.good{border-color:var(--g);background:#14281c;color:#d7f5e1}.note.bad{border-color:var(--bad);background:#2d1818;color:#ffdcdc}
+ol{line-height:2;color:#dce9df;padding-right:22px}
+.results .pack{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#0f1612;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:8px}
+.results .pack b{font-size:14px}.results .pack span{font-size:12px;color:var(--muted)}
+.errs{color:#ffcfcf;font-size:13px;white-space:pre-wrap;margin-top:8px}
+dialog{width:min(560px,96vw);max-height:94vh;border:1px solid var(--line2);border-radius:18px;background:#121a15;color:var(--tx);padding:0}
+dialog::backdrop{background:#000b}
+.edHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#121a15;z-index:2}
+.edHead b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edBody{padding:14px;display:flex;flex-direction:column;gap:12px}
+.edBody .pv{width:240px;margin:auto;display:block}
+#edVideo{width:100%;max-height:200px;border-radius:10px;background:#000}
+.sub{background:#0f1612;border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.sub h3{margin:0;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+[hidden]{display:none!important}
+.lib{display:flex;flex-direction:column;gap:8px}
+.libItem{display:flex;gap:10px;align-items:center;background:#0f1612;border:1px solid var(--line);border-radius:14px;padding:9px}
+.libItem .tray{width:52px;height:52px;flex:none;border-radius:10px;background:repeating-conic-gradient(#27302a 0 25%,#1c241f 0 50%) 0/10px 10px;object-fit:contain}
+.libItem .meta{flex:1;min-width:0}.libItem .meta b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libItem .meta span{font-size:12px;color:var(--muted)}.libItem .th{display:flex;gap:3px;margin-top:4px}.libItem .th img{width:26px;height:26px;object-fit:contain}
+.libItem .acts{display:flex;flex-direction:column;gap:5px;flex:none}
+.tag{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#243129;color:#cfe3d6;margin-inline-start:4px}.tag.ok{background:#1c4a2c;color:#b9f5cf}
+.banner{position:sticky;top:8px;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#173524;border:1px solid var(--g);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px;box-shadow:0 6px 20px #0008}
+.banner.warn{background:#2c2614;border-color:var(--warn)}
+body.app .webOnly{display:none!important}body:not(.app) .appOnly{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="logo">🟢🎬🔊</div>
+  <h1>استوديو ملصقات واتساب</h1>
+  <p>حوّل الصور والفيديوهات وصور GIF إلى ملصقات ثابتة ومتحركة جاهزة لواتساب، مع حواف وتعليقات وإزالة خلفية، وجهّز مقاطع الصوت لميزة «الملصقات الصوتية» الجديدة. كل المعالجة تتم على جهازك.</p>
+  <div class="chips"><span class="chip">512×512 WebP</span><span class="chip">ثابت ≤ 100KB</span><span class="chip">متحرك ≤ 500KB</span><span class="chip">تقسيم تلقائي لحزم 30</span><span class="chip">.wastickers</span><span class="chip">🔊 مقاطع صوت جاهزة</span></div>
+</header>
+
+<div id="compat"></div>
+<div id="banners"></div>
+<section class="panel appOnly" id="libPanel">
+  <h2><span class="num">★</span>حزمي في التطبيق</h2>
+  <div id="lib" class="lib"><div class="empty">لا توجد حزم بعد. أنشئ حزمة بالأسفل أو افتح ملف .wastickers بالتطبيق.</div></div>
+  <div class="actions"><button id="btnUpd" class="btn sec small">🔄 تحقق من التحديثات</button><button id="btnLibRefresh" class="btn sec small">↻ تحديث القائمة</button></div>
+  <p class="hint" id="appInfo"></p>
+</section>
+
+<section class="panel">
+  <h2><span class="num">١</span>أضف الوسائط</h2>
+  <div class="grid2">
+    <label class="drop"><strong>＋ صور و GIF</strong><span>PNG · JPG · WEBP · GIF · AVIF</span><input id="inImages" type="file" accept="image/*,.webp,.gif,.avif" multiple></label>
+    <label class="drop"><strong>🎬 فيديوهات</strong><span>MP4 · MOV · WEBM — تصبح ملصقات متحركة</span><input id="inVideos" type="file" accept="video/*,.mp4,.mov,.webm,.m4v,.3gp,.mkv" multiple></label>
+    <label class="drop"><strong>▣ ملفات ZIP</strong><span>يُستخرج منها كل صورة وفيديو</span><input id="inZip" type="file" accept=".zip,application/zip" multiple></label>
+  </div>
+  <p class="hint">يمكنك الإضافة أكثر من مرة أو سحب الملفات وإفلاتها على الصفحة. اضغط على أي ملصق لتعديله: تعليق نصي، إيموجي، قص الفيديو، وإرفاق صوت.</p>
+  <div class="toolbar"><div id="stats" class="stats">لا توجد ملفات بعد.</div><div class="row"><button id="btnClear" class="btn sec small">مسح الكل</button></div></div>
+  <div id="media" class="media"><div class="empty">ستظهر ملصقاتك هنا</div></div>
+</section>
+
+<section class="panel">
+  <h2><span class="num">٢</span>التصميم</h2>
+  <div class="styleWrap">
+    <div>
+      <div class="field" style="margin-bottom:12px"><label for="preset">نمط جاهز</label>
+        <select id="preset"><option value="classic">كلاسيكي — حافة بيضاء</option><option value="clean">نظيف — بدون حواف</option><option value="bold">بارز — حافة سميكة وظل</option><option value="fill">ملء كامل — زوايا دائرية</option><option value="custom">مخصص</option></select></div>
+      <div class="grid2">
+        <div class="field"><label for="fit">طريقة الملاءمة</label><select id="fit"><option value="contain">احتواء كامل الصورة</option><option value="cover">ملء المربع (قص الأطراف)</option></select></div>
+        <div class="field"><label for="pad">الهامش: <span id="padV"></span></label><input id="pad" type="range" min="0" max="80" value="10"></div>
+        <div class="field"><label for="outline">سُمك الحافة: <span id="outlineV"></span></label><input id="outline" type="range" min="0" max="24" value="8"></div>
+        <div class="field"><label for="outlineColor">لون الحافة</label><input id="outlineColor" type="color" value="#ffffff"></div>
+        <div class="field"><label for="radius">استدارة الزوايا: <span id="radiusV"></span></label><input id="radius" type="range" min="0" max="160" value="0"></div>
+        <div class="field"><label class="lbl">تأثيرات</label><label class="check"><input id="shadow" type="checkbox"> ظل ناعم</label><label class="check"><input id="removeBg" type="checkbox"> إزالة الخلفية المسطّحة</label></div>
+        <div class="field" id="tolBox" hidden><label for="tol">حساسية إزالة الخلفية: <span id="tolV"></span></label><input id="tol" type="range" min="2" max="60" value="16"></div>
+        <div class="field"><label for="capSize">حجم خط التعليق: <span id="capSizeV"></span></label><input id="capSize" type="range" min="28" max="110" value="62"></div>
+        <div class="field"><label for="capColor">لون التعليق</label><input id="capColor" type="color" value="#ffffff"></div>
+        <div class="field"><label for="capPos">موضع التعليق</label><select id="capPos"><option value="bottom">أسفل</option><option value="top">أعلى</option><option value="middle">وسط</option></select></div>
+      </div>
+      <p class="hint">إزالة الخلفية تعمل جيدًا مع الخلفيات ذات اللون الواحد (أبيض، أخضر شاشة…). للصور المعقدة استخدم صورًا PNG شفافة مسبقًا.</p>
+    </div>
+    <div class="pvBox"><canvas id="stylePrev" class="pv" width="512" height="512"></canvas>
+      <div class="pvBg"><button data-bg="checker" title="شفاف" style="background:repeating-conic-gradient(#888 0 25%,#ccc 0 50%) 0/8px 8px"></button><button data-bg="#ece5dd" title="فاتح" style="background:#ece5dd"></button><button data-bg="#0b141a" title="داكن" style="background:#0b141a"></button></div>
+      <p class="hint">معاينة على خلفية دردشة</p></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2><span class="num">٣</span>الحزمة والحركة والصوت</h2>
+  <div class="grid2">
+    <div class="field"><label for="packName">اسم الحزمة</label><input id="packName" type="text" maxlength="100" value="ملصقاتي"></div>
+    <div class="field"><label for="author">اسم المنشئ</label><input id="author" type="text" maxlength="100" value="Keto Games"></div>
+    <div class="field"><label for="description">الوصف (اختياري)</label><input id="description" type="text" maxlength="160" value="حزمة ملصقات خاصة بي"></div>
+    <div class="field"><label for="defEmoji">إيموجي افتراضي</label><input id="defEmoji" type="text" maxlength="12" value="😂"></div>
+    <div class="field"><label for="perPack">ملصقات في كل حزمة (3–30)</label><input id="perPack" type="number" min="3" max="30" value="30"></div>
+    <div class="field"><label for="clipLen">مدة الملصق المتحرك: <span id="clipLenV"></span></label><input id="clipLen" type="range" min="1" max="10" step="0.5" value="5"></div>
+    <div class="field"><label for="fps">الإطارات في الثانية: <span id="fpsV"></span></label><input id="fps" type="range" min="5" max="20" value="12"></div>
+    <div class="field"><label class="lbl">أيقونة الحزمة (96×96)</label><label class="drop" style="padding:8px"><strong style="font-size:13px" id="trayLbl">تلقائي من أول ملصق</strong><input id="inTray" type="file" accept="image/*"></label></div>
+  </div>
+  <div class="actions" style="margin-top:6px"><label class="check"><input id="autoAudio" type="checkbox" checked> استخدم صوت الفيديو الأصلي تلقائيًا للفيديوهات الجديدة</label></div>
+  <p class="hint">الحزم الكبيرة تُقسّم تلقائيًا: كل 30 ملصقًا حزمة مستقلة، والثابتة منفصلة عن المتحركة (شرط من واتساب). الحزمة الأخيرة تُوازن لتضم 3 ملصقات على الأقل.</p>
+  <div class="actions"><button id="btnBuild" class="btn" disabled>⚙️ أنشئ الحزم</button><button id="btnCancel" class="btn danger" hidden>إيقاف</button></div>
+  <div id="status" class="status" aria-live="polite">بانتظار إضافة الملفات…</div>
+  <div class="progress"><span id="bar"></span></div>
+  <div id="results" class="results"></div>
+</section>
+
+<section class="panel">
+  <h2><span class="num">٤</span>الإضافة إلى واتساب</h2>
+  <p class="appOnly" style="line-height:2">بعد «أنشئ الحزم» اضغط <b>➕ أضف إلى واتساب</b> بجانب كل حزمة، ووافق في نافذة واتساب. الحزم تبقى محفوظة في «حزمي في التطبيق» أعلى الصفحة.</p>
+  <ol class="webOnly">
+    <li>نزّل ملف <b>.wastickers</b> لكل حزمة (أو ZIP الكامل) على هاتف أندرويد.</li>
+    <li>افتحه بتطبيق ملصقات يدعم استيراد .wastickers، أو استورد صور WebP يدويًا في أي تطبيق صانع ملصقات موثوق.</li>
+    <li>اضغط «إضافة إلى WhatsApp» من داخل التطبيق.</li>
+  </ol>
+  <div class="note good"><b>🔊 الملصقات الصوتية (ميزة جديدة):</b> واتساب بدأ في نوفمبر 2026 بطرح «ملصقات الصوت» تدريجيًا على أندرويد. تُصنع من داخل واتساب: افتح دردشة ← الملصقات ← «إنشاء ملصق» ← اختر فيديو ← زر الصوت في الأعلى ← احتفظ بالصوت الأصلي أو سجّل صوتك أو اختر ملفًا صوتيًا. حسب التقارير: حتى 5 ثوانٍ للملصق المصنوع من فيديو، وحتى 10 ثوانٍ للمصنوع من صورة.</div>
+  <div class="note">هذه الأداة تجهّز لك كل شيء لهذه الميزة: <b>مقطع فيديو مقصوص</b> (زر «تصدير المقطع» في محرر الملصق) و<b>ملف صوت WAV</b> مقصوص بالمدة الصحيحة لكل ملصق داخل مجلد sounds. لا توجد حتى الآن طريقة رسمية معلنة لإدخال الصوت ضمن حزم الملصقات المستوردة، لذلك يُرفق الصوت من محرر واتساب نفسه.</div>
+</section>
+<footer>لا يتم رفع أي ملف إلى خادم؛ كل المعالجة داخل متصفحك. يعمل بأفضل شكل على Chrome (أندرويد أو كمبيوتر).</footer>
+</main>
+
+<dialog id="ed">
+  <div class="edHead"><button class="btn sec small" id="edPrev" title="السابق">→</button><b id="edTitle"></b><div class="row"><button class="btn sec small" id="edNext" title="التالي">←</button><button class="btn small" id="edClose">تم</button></div></div>
+  <div class="edBody">
+    <canvas id="edCanvas" class="pv" width="512" height="512"></canvas>
+    <div class="sub"><h3>النص والإيموجي</h3>
+      <div class="field"><label for="edCaption">تعليق على الملصق (اختياري)</label><input id="edCaption" type="text" maxlength="60" placeholder="مثال: صباح الخير ☀️"></div>
+      <div class="field"><label for="edEmoji">إيموجي الملصق (1–3، للبحث في واتساب)</label><input id="edEmoji" type="text" maxlength="20" placeholder="الافتراضي يُستخدم إن تُرك فارغًا"></div>
+    </div>
+    <div class="sub" id="edVideoBox"><h3>🎬 قص الفيديو</h3>
+      <video id="edVideo" playsinline preload="metadata"></video>
+      <div class="field"><label for="edStart">البداية: <span id="edStartV"></span></label><input id="edStart" type="range" min="0" max="10" step="0.05" value="0"></div>
+      <div class="field"><label for="edLen">المدة: <span id="edLenV"></span></label><input id="edLen" type="range" min="1" max="10" step="0.5" value="5"></div>
+    </div>
+    <div class="sub"><h3>🔊 صوت الملصق</h3>
+      <select id="edAudioMode"><option value="none">بدون صوت</option><option value="original">صوت الفيديو الأصلي</option><option value="file">ملف صوتي من جهازي</option></select>
+      <div id="edAudioFileBox" class="row"><label class="btn sec small" style="cursor:pointer">اختر ملفًا صوتيًا<input id="edAudioFile" type="file" accept="audio/*,video/*" hidden></label><span id="edAudioName" class="stats"></span></div>
+      <div id="edAudioStartBox" class="field"><label for="edAudioStart">بداية المقطع الصوتي (ثانية)</label><input id="edAudioStart" type="number" min="0" step="0.1" value="0"></div>
+      <p class="hint" style="margin:0">الحد الأقصى للصوت: <b id="edAudioMax"></b>. يُحفظ الصوت كملف WAV مستقل جاهز لاختياره في محرر واتساب.</p>
+      <audio id="edAudio" preload="auto"></audio>
+      <div class="row"><button class="btn sec small" id="edPlay">▶ معاينة مع الصوت</button><button class="btn sec small" id="edClip">⬇️ تصدير المقطع (5 ث) للملصق الصوتي</button></div>
+    </div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn sec small" id="edUp">تقديم ↑</button><button class="btn sec small" id="edDown">تأخير ↓</button></div><button class="btn danger small" id="edDel">🗑 حذف</button></div>
+  </div>
+</dialog>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const S=512, SR=44100, MAX_STATIC=100*1024, MAX_ANIM=500*1024-6*1024;
+const state={items:[],busy:false,cancel:false,sel:-1,uid:0,urls:[],trayFile:null};
+const KLABEL={image:'صورة',video:'فيديو',anim:'متحرك'};
+const VIDEO_EXT=/\.(mp4|m4v|mov|webm|mkv|3gp|avi)$/i, IMG_EXT=/\.(png|jpe?g|webp|gif|bmp|avif|tiff?|ico)$/i;
+const isVideoF=f=>/^video\//i.test(f.type||'')||VIDEO_EXT.test(f.name);
+const isImageF=f=>/^image\//i.test(f.type||'')||IMG_EXT.test(f.name);
+const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',bmp:'image/bmp',avif:'image/avif',tif:'image/tiff',tiff:'image/tiff',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',mkv:'video/x-matroska','3gp':'video/3gpp',avi:'video/x-msvideo'};
+const extOf=n=>(n.split('.').pop()||'').toLowerCase();
+const mimeOf=n=>MIME[extOf(n)]||'application/octet-stream';
+const baseName=n=>n.replace(/\.[^.]+$/,'');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>(Math.round(s*10)/10).toLocaleString('ar-EG')+' ث';
+const mk=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const say=t=>$('status').textContent=t;
+const progress=n=>$('bar').style.width=clamp(n,0,100)+'%';
+const safeName=s=>(s||'stickers').normalize('NFKC').replace(/[^\p{L}\p{N}_ -]+/gu,'_').trim().replace(/\s+/g,'_').slice(0,60)||'stickers';
+
+/* ---------- Compatibility ---------- */
+const hasWebP=(()=>{try{const c=mk(2);return c.toDataURL('image/webp').startsWith('data:image/webp')}catch(e){return false}})();
+const hasDecoder='ImageDecoder' in window;
+(()=>{const box=$('compat');if(!hasWebP){const n=el('div','note bad');n.innerHTML='<b>متصفحك لا يدعم إنشاء صور WebP</b> (غالبًا Safari على iPhone). افتح الأداة في <b>Chrome</b> على أندرويد أو الكمبيوتر لإنشاء الحزم.';box.append(n)}else if(!hasDecoder){const n=el('div','note');n.textContent='ملاحظة: متصفحك لا يدعم فك صور GIF/WebP المتحركة، لذا ستتحول إلى ملصقات ثابتة. الفيديوهات ستعمل بشكل طبيعي. للحصول على أفضل نتيجة استخدم Chrome حديثًا.';box.append(n)}})();
+
+/* ---------- Settings ---------- */
+const PRESETS={classic:{fit:'contain',pad:10,outline:8,outlineColor:'#ffffff',radius:0,shadow:false},clean:{fit:'contain',pad:6,outline:0,radius:0,shadow:false},bold:{fit:'contain',pad:14,outline:14,outlineColor:'#ffffff',radius:0,shadow:true},fill:{fit:'cover',pad:8,outline:0,radius:70,shadow:false}};
+function opts(){return{fit:$('fit').value,pad:+$('pad').value,outline:+$('outline').value,outlineColor:$('outlineColor').value,shadow:$('shadow').checked,radius:+$('radius').value,removeBg:$('removeBg').checked,tol:+$('tol').value,capSize:+$('capSize').value,capColor:$('capColor').value,capPos:$('capPos').value,fps:+$('fps').value,clipLen:+$('clipLen').value,perPack:clamp(parseInt($('perPack').value,10)||30,3,30)}}
+const clipLenOf=(it,o)=>Math.min(10,it.trimLen||o.clipLen);
+function labels(){$('padV').textContent=$('pad').value;$('outlineV').textContent=$('outline').value;$('radiusV').textContent=$('radius').value;$('tolV').textContent=$('tol').value;$('capSizeV').textContent=$('capSize').value;$('clipLenV').textContent=fmt(+$('clipLen').value);$('fpsV').textContent=$('fps').value;$('tolBox').hidden=!$('removeBg').checked}
+function applyPreset(p){const v=PRESETS[p];if(!v)return;for(const k in v){const e=$(k);if(e.type==='checkbox')e.checked=v[k];else e.value=v[k]}labels();schedulePreview()}
+$('preset').onchange=e=>applyPreset(e.target.value);
+['fit','pad','outline','outlineColor','radius','shadow','removeBg','tol'].forEach(id=>$(id).addEventListener('input',()=>{$('preset').value='custom';labels();schedulePreview()}));
+['capSize','capColor','capPos'].forEach(id=>$(id).addEventListener('input',()=>{labels();schedulePreview()}));
+['clipLen','fps','perPack'].forEach(id=>$(id).addEventListener('input',()=>{labels();stats()}));
+document.querySelectorAll('.pvBg button').forEach(b=>b.onclick=()=>{const v=b.dataset.bg;document.querySelectorAll('.pv').forEach(c=>c.style.background=v==='checker'?'':v)});
+labels();
+
+/* ---------- Rendering ---------- */
+const work=mk(S),sil=mk(S),layer=mk(S);
+const wctx=work.getContext('2d',{willReadFrequently:true});
+function srcSize(s){return[s.videoWidth||s.displayWidth||s.naturalWidth||s.width,s.videoHeight||s.displayHeight||s.naturalHeight||s.height]}
+function render(out,src,o,caption){
+  const[sw,sh]=srcSize(src);if(!sw||!sh)throw Error('أبعاد غير صالحة');
+  const inset=o.pad+o.outline+(o.shadow?12:0),box=Math.max(40,S-2*inset);
+  const sc=o.fit==='cover'?Math.max(box/sw,box/sh):Math.min(box/sw,box/sh);
+  const w=sw*sc,h=sh*sc,x=(S-w)/2,y=(S-h)/2;
+  const cx=Math.max(x,(S-box)/2),cy=Math.max(y,(S-box)/2),cw=Math.min(w,box),ch=Math.min(h,box);
+  wctx.clearRect(0,0,S,S);wctx.save();wctx.beginPath();
+  if(o.radius>0&&wctx.roundRect)wctx.roundRect(cx,cy,cw,ch,Math.min(o.radius,cw/2,ch/2));else wctx.rect(cx,cy,cw,ch);
+  wctx.clip();wctx.imageSmoothingEnabled=true;wctx.imageSmoothingQuality='high';wctx.drawImage(src,x,y,w,h);wctx.restore();
+  if(o.removeBg)removeBg(Math.floor(cx),Math.floor(cy),Math.ceil(cw),Math.ceil(ch),o.tol);
+  const lc=layer.getContext('2d');lc.clearRect(0,0,S,S);
+  if(o.outline>0){const sx=sil.getContext('2d');sx.clearRect(0,0,S,S);sx.globalCompositeOperation='source-over';sx.drawImage(work,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=o.outlineColor;sx.fillRect(0,0,S,S);sx.globalCompositeOperation='source-over';
+    const r=o.outline,steps=Math.max(16,Math.ceil(r*2.2));
+    for(const rr of r>5?[r,r*.55]:[r])for(let i=0;i<steps;i++){const a=i/steps*Math.PI*2;lc.drawImage(sil,Math.cos(a)*rr,Math.sin(a)*rr)}}
+  lc.drawImage(work,0,0);
+  const ctx=out.getContext('2d'),k=out.width/S;
+  ctx.clearRect(0,0,out.width,out.height);ctx.save();
+  if(o.shadow){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=14*k;ctx.shadowOffsetY=5*k}
+  ctx.drawImage(layer,0,0,out.width,out.height);ctx.restore();
+  if(caption)drawCaption(ctx,caption,o,k);
+}
+function removeBg(x0,y0,w,h,tol){
+  x0=clamp(x0,0,S-1);y0=clamp(y0,0,S-1);w=Math.min(w,S-x0);h=Math.min(h,S-y0);if(w<3||h<3)return;
+  const im=wctx.getImageData(x0,y0,w,h),d=im.data,n=w*h;
+  const pts=[0,w-1,(h-1)*w,n-1,Math.floor(w/2),(h-1)*w+Math.floor(w/2)].map(i=>[d[i*4],d[i*4+1],d[i*4+2],d[i*4+3]]).filter(p=>p[3]>10);
+  if(!pts.length)return;
+  const key=[0,1,2].map(j=>pts.map(p=>p[j]).sort((a,b)=>a-b)[Math.floor(pts.length/2)]);
+  const t2=(tol*4.4)**2,seen=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0;
+  const near=i=>{const p=i*4;if(d[p+3]<10)return true;const a=d[p]-key[0],b=d[p+1]-key[1],c=d[p+2]-key[2];return a*a+b*b+c*c<=t2};
+  const push=i=>{if(!seen[i]&&near(i)){seen[i]=1;q[qt++]=i}};
+  for(let xx=0;xx<w;xx++){push(xx);push((h-1)*w+xx)}for(let yy=0;yy<h;yy++){push(yy*w);push(yy*w+w-1)}
+  while(qh<qt){const i=q[qh++],xx=i%w;d[i*4+3]=0;if(xx>0)push(i-1);if(xx<w-1)push(i+1);if(i>=w)push(i-w);if(i<n-w)push(i+w)}
+  for(let i=0;i<n;i++){if(seen[i])continue;const xx=i%w;if((xx>0&&seen[i-1])||(xx<w-1&&seen[i+1])||(i>=w&&seen[i-w])||(i<n-w&&seen[i+w]))d[i*4+3]=d[i*4+3]*.5|0}
+  wctx.putImageData(im,x0,y0);
+}
+function wrapText(ctx,text,maxW){const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width<=maxW||!cur)cur=t;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);return lines}
+function isLight(hex){const v=parseInt(hex.slice(1),16);return((v>>16&255)*299+(v>>8&255)*587+(v&255)*114)/1000>140}
+function drawCaption(ctx,text,o,k){
+  let fs=o.capSize*k;ctx.save();ctx.textAlign='center';ctx.direction='rtl';ctx.lineJoin='round';ctx.textBaseline='alphabetic';
+  const maxW=(S-36)*k,font=s=>`900 ${s}px system-ui,"Segoe UI",Tahoma,Arial,sans-serif`;
+  ctx.font=font(fs);let lines=wrapText(ctx,text,maxW);
+  while((lines.length>3||lines.some(l=>ctx.measureText(l).width>maxW))&&fs>14*k){fs*=.9;ctx.font=font(fs);lines=wrapText(ctx,text,maxW)}
+  lines=lines.slice(0,3);const lh=fs*1.18,total=lh*lines.length,m=16*k;
+  let y=o.capPos==='top'?m+fs*.9:o.capPos==='middle'?(S*k-total)/2+fs*.9:S*k-m-total+fs*.9;
+  ctx.lineWidth=Math.max(2,fs/4.2);ctx.strokeStyle=isLight(o.capColor)?'#000':'#fff';ctx.fillStyle=o.capColor;
+  for(const l of lines){ctx.strokeText(l,S*k/2,y);ctx.fillText(l,S*k/2,y);y+=lh}
+  ctx.restore();
+}
+
+/* ---------- WebP encoding (static + animated) ---------- */
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function encStatic(c){let last;for(let q=.92;q>=.12;q-=.08){const b=await toBlob(c,'image/webp',q);if(!b||b.type!=='image/webp')throw Error('المتصفح لا يدعم WebP');last=b;if(b.size<=MAX_STATIC)break}return{data:new Uint8Array(await last.arrayBuffer()),over:last.size>MAX_STATIC}}
+const str4=(u,p)=>String.fromCharCode(u[p],u[p+1],u[p+2],u[p+3]);
+const enc4=s=>new Uint8Array([...s].map(c=>c.charCodeAt(0)));
+const u24=(a,o,v)=>{a[o]=v&255;a[o+1]=(v>>8)&255;a[o+2]=(v>>16)&255};
+function concat(arrs){let n=0;for(const a of arrs)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o}
+function chunk(id,payload){const sz=payload.length,u=new Uint8Array(8+sz+(sz&1));u.set(enc4(id),0);new DataView(u.buffer).setUint32(4,sz,true);u.set(payload,8);return u}
+function webpChunks(u){
+  if(str4(u,0)!=='RIFF'||str4(u,8)!=='WEBP')throw Error('إطار WebP غير صالح');
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),out=[];let p=12;
+  while(p+8<=u.length){const id=str4(u,p),sz=dv.getUint32(p+4,true);if(id==='ALPH'||id==='VP8 '||id==='VP8L')out.push(chunk(id,u.subarray(p+8,Math.min(p+8+sz,u.length))));p+=8+sz+(sz&1)}
+  if(!out.length)throw Error('إطار WebP فارغ');return out}
+function buildAnim(frames){
+  const vp8x=new Uint8Array(10);vp8x[0]=0x10|0x02;u24(vp8x,4,S-1);u24(vp8x,7,S-1);
+  const parts=[chunk('VP8X',vp8x),chunk('ANIM',new Uint8Array(6))];
+  for(const f of frames){const h=new Uint8Array(16);u24(h,6,S-1);u24(h,9,S-1);u24(h,12,clamp(Math.round(f.dur),10,0xFFFFFF));h[15]=0x02;parts.push(chunk('ANMF',concat([h,...f.chunks])))}
+  const body=concat(parts),out=new Uint8Array(12+body.length);out.set(enc4('RIFF'),0);new DataView(out.buffer).setUint32(4,4+body.length,true);out.set(enc4('WEBP'),8);out.set(body,12);return out}
+const encCanvas=mk(S),ectx=encCanvas.getContext('2d');
+async function encodeFrames(frames,q){const parts=[];for(const f of frames){ectx.clearRect(0,0,S,S);ectx.drawImage(f.bmp,0,0);const b=await toBlob(encCanvas,'image/webp',q);parts.push({chunks:webpChunks(new Uint8Array(await b.arrayBuffer())),dur:f.dur})}return buildAnim(parts)}
+function stride(frames,s){if(s===1)return frames;const o=[];for(let i=0;i<frames.length;i+=s){let d=0;for(let j=i;j<Math.min(i+s,frames.length);j++)d+=frames[j].dur;o.push({bmp:frames[i].bmp,dur:d})}return o}
+const PLAN=[[1,.8],[1,.65],[1,.52],[1,.42],[2,.55],[2,.42],[2,.32],[3,.36],[3,.26],[4,.24],[5,.18],[6,.14]];
+async function encAnim(frames,onp){let best=null,skipStride=0;
+  for(let i=0;i<PLAN.length;i++){const[s,q]=PLAN[i];if(s<=skipStride)continue;if(s>1&&Math.ceil(frames.length/s)<2)break;
+    onp&&onp(i/PLAN.length);const data=await encodeFrames(stride(frames,s),q);
+    if(!best||data.length<best.length)best=data;if(data.length<=MAX_ANIM)return{data,over:false};
+    if(data.length>MAX_ANIM*2.2)skipStride=s;}
+  return{data:best,over:best.length>MAX_ANIM}}
+
+/* ---------- Media loading ---------- */
+async function loadBitmap(file){
+  try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){}
+  return await new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im);setTimeout(()=>URL.revokeObjectURL(u),2000)};im.onerror=()=>{URL.revokeObjectURL(u);rej(Error('صيغة غير مدعومة في هذا المتصفح'))};im.src=u})}
+function loadVideo(url,v){v=v||document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  return new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('انتهت مهلة تحميل الفيديو')),25000);v.onloadeddata=()=>{clearTimeout(t);res(v)};v.onerror=()=>{clearTimeout(t);rej(Error('تعذّر فتح الفيديو — قد تكون الصيغة غير مدعومة في هذا المتصفح'))};v.src=url;v.load()})}
+function seek(v,t){return new Promise(res=>{let done=false;const f=()=>{if(done)return;done=true;v.removeEventListener('seeked',f);res()};v.addEventListener('seeked',f);const d=isFinite(v.duration)?v.duration:1e9;v.currentTime=clamp(t,0,Math.max(0,d-.04));setTimeout(f,5000)})}
+const vDur=v=>isFinite(v.duration)?v.duration:0;
+async function videoFrames(it,o,onp){
+  const v=await loadVideo(it.url);
+  try{const dur=vDur(v)||it.trimStart+clipLenOf(it,o),start=clamp(it.trimStart,0,Math.max(0,dur-.1)),len=Math.max(.2,Math.min(clipLenOf(it,o),dur-start));
+    const n=Math.max(2,Math.round(len*o.fps)),fd=1000*len/n,out=mk(S),frames=[];
+    for(let i=0;i<n;i++){if(state.cancel)break;await seek(v,start+i*len/n);render(out,v,o,it.caption);frames.push({bmp:await createImageBitmap(out),dur:fd});onp&&onp(i/n)}
+    return frames}finally{v.removeAttribute('src');v.load()}}
+async function decoderFrames(it,o,onp){
+  const dec=new ImageDecoder({data:await it.file.arrayBuffer(),type:it.file.type||mimeOf(it.name)});
+  try{await dec.tracks.ready;await dec.completed.catch(()=>{});const n=dec.tracks.selectedTrack.frameCount,maxMs=Math.min(10000,clipLenOf(it,o)*1000),out=mk(S),frames=[];let t=0;
+    for(let i=0;i<n&&t<maxMs-5;i++){if(state.cancel)break;const{image}=await dec.decode({frameIndex:i});let d=(image.duration||100000)/1000;if(d<20)d=100;d=Math.min(d,maxMs-t);render(out,image,o,it.caption);image.close();frames.push({bmp:await createImageBitmap(out),dur:d});t+=d;onp&&onp(i/n)}
+    return frames}finally{dec.close()}}
+
+/* ---------- Audio ---------- */
+async function decodeAudio(file){const ab=await file.arrayBuffer();const ctx=new OfflineAudioContext(1,1,SR);return await ctx.decodeAudioData(ab)}
+function wav(f32,sr){const n=f32.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const s=clamp(f32[i],-1,1);v.setInt16(44+i*2,s<0?s*0x8000:s*0x7FFF,true)}return new Uint8Array(b)}
+const audioMax=it=>it.kind==='image'?10:5;
+async function makeSound(it,o){
+  const a=it.audio;if(!a||a.mode==='none')return null;let buf,start,len;
+  if(a.mode==='original'){if(it.kind!=='video')return null;buf=await decodeAudio(it.file);start=it.trimStart;len=Math.min(audioMax(it),clipLenOf(it,o))}
+  else{if(!a.file)return null;buf=await decodeAudio(a.file);start=a.start||0;len=audioMax(it)}
+  start=clamp(start,0,Math.max(0,buf.duration-.1));len=Math.min(len,buf.duration-start);if(len<.1)return null;
+  const oc=new OfflineAudioContext(1,Math.ceil(len*SR),SR),s=oc.createBufferSource(),g=oc.createGain();s.buffer=buf;
+  g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(1,.012);g.gain.setValueAtTime(1,Math.max(.02,len-.08));g.gain.linearRampToValueAtTime(0,len);
+  s.connect(g).connect(oc.destination);s.start(0,start,len);const r=await oc.startRendering();
+  const d=r.getChannelData(0);let peak=0;for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));if(peak<.002)throw Error('المقطع صامت');
+  if(peak<.7){const k=.89/peak;for(let i=0;i<d.length;i++)d[i]*=k}
+  return{data:wav(d,SR),len}}
+
+/* ---------- ZIP read/write ---------- */
+async function inflate(u){if(!('DecompressionStream'in window))throw Error('حدّث المتصفح لفك ضغط ZIP');const ds=new DecompressionStream('deflate-raw');return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(ds)).arrayBuffer())}
+async function unzip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw Error('ليس ملف ZIP صالحًا');
+  const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);if(p===0xFFFFFFFF)throw Error('ZIP64 غير مدعوم');
+  const out=[];let enc=0;const td=new TextDecoder();
+  for(let k=0;k<cnt;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+    const flag=dv.getUint16(p+8,true),method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const base=name.split('/').pop();
+    if(name.endsWith('/')||!base||base.startsWith('.')||name.includes('__MACOSX'))continue;
+    const fake={name:base,type:''};if(!isVideoF(fake)&&!isImageF(fake))continue;if(flag&1){enc++;continue}
+    const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(st,st+cs);
+    let data;if(method===0)data=raw.slice();else if(method===8)data=await inflate(raw);else continue;
+    out.push(new File([data],base,{type:mimeOf(base)}))}
+  return{files:out,enc}}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(a){let c=0xFFFFFFFF;for(let i=0;i<a.length;i++)c=CRC[(c^a[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(entries){
+  const te=new TextEncoder(),parts=[],cent=[],now=new Date();let off=0;
+  const dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF,dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  for(const e of entries){const n=te.encode(e.name),d=typeof e.data==='string'?te.encode(e.data):e.data,crc=crc32(d);
+    const h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(10,dt,true);v.setUint16(12,dd,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,d);
+    const c=new Uint8Array(46+n.length),cv=new DataView(c.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(12,dt,true);cv.setUint16(14,dd,true);cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,off,true);c.set(n,46);cent.push(c);off+=h.length+d.length}
+  const cs=cent.reduce((s,a)=>s+a.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,cs,true);v.setUint32(16,off,true);
+  return new Blob([...parts,...cent,end],{type:'application/zip'})}
+
+/* ---------- Items ---------- */
+let serialQ=Promise.resolve();const serial=fn=>(serialQ=serialQ.then(fn,fn));
+const pv=document.createElement('video');pv.muted=true;pv.playsInline=true;
+async function pvLoad(it){if(pv._id===it.id)return;pv._id=null;await loadVideo(it.url,pv);pv._id=it.id}
+async function grabFrame(it,t){await pvLoad(it);await seek(pv,t);const w=pv.videoWidth||S,h=pv.videoHeight||S,sc=Math.min(1,720/Math.max(w,h)),c=mk(Math.max(1,Math.round(w*sc)),Math.max(1,Math.round(h*sc)));c.getContext('2d').drawImage(pv,0,0,c.width,c.height);return c}
+function addFiles(list){
+  let n=0;const auto=$('autoAudio').checked;
+  for(const f of list){if(!f||f.name.startsWith('.'))continue;let kind=null;
+    if(isVideoF(f))kind='video';else if(isImageF(f))kind=(/gif$/i.test(f.type)||/\.gif$/i.test(f.name))&&hasDecoder?'anim':'image';
+    if(!kind)continue;
+    const it={id:++state.uid,file:f,name:f.name,kind,url:URL.createObjectURL(f),thumb:null,duration:0,trimStart:0,trimLen:null,caption:'',emojis:'',audio:{mode:kind==='video'&&auto?'original':'none',file:null,start:0}};
+    if(kind!=='video')it.thumb=it.url;state.items.push(it);n++;queueMeta(it)}
+  say(n?`أُضيف ${n} ملف. الإجمالي: ${state.items.length}.`:'لم يتم العثور على صور أو فيديوهات صالحة.');renderGrid();schedulePreview()}
+function queueMeta(it){
+  if(it.kind==='image'&&/webp$/i.test(it.file.type||mimeOf(it.name))&&hasDecoder){it.file.slice(0,32).arrayBuffer().then(b=>{const u=new Uint8Array(b);if(u.length>=21&&str4(u,12)==='VP8X'&&(u[20]&2)){it.kind='anim';renderGrid()}})}
+  if(it.kind!=='video')return;
+  serial(async()=>{if(!state.items.includes(it))return;try{await pvLoad(it);it.duration=vDur(pv);const c=await grabFrame(it,Math.min(.5,(it.duration||1)*.1)),t=mk(200),k=Math.min(200/c.width,200/c.height);t.getContext('2d').drawImage(c,(200-c.width*k)/2,(200-c.height*k)/2,c.width*k,c.height*k);it.thumb=t.toDataURL('image/jpeg',.75)}catch(e){it.thumb='';it.err=e.message}renderGrid()})}
+async function addZip(f){say(`جارٍ قراءة ${f.name}…`);try{const{files,enc}=await unzip(await f.arrayBuffer());if(!files.length)throw Error('لم أجد صورًا أو فيديوهات داخله');addFiles(files);if(enc)say(`أُضيف ${files.length} ملف من ZIP. تم تخطي ${enc} ملف محمي بكلمة مرور.`)}catch(e){say(`تعذرت قراءة ${f.name}: ${e.message}`)}}
+async function handleList(list){const files=[...list];for(const f of files)if(/\.zip$/i.test(f.name)||f.type==='application/zip'||f.type==='application/x-zip-compressed')await addZip(f);addFiles(files.filter(f=>!/\.zip$/i.test(f.name)))}
+$('inImages').onchange=e=>{handleList(e.target.files);e.target.value=''};
+$('inVideos').onchange=e=>{handleList(e.target.files);e.target.value=''};
+$('inZip').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await addZip(f)};
+$('inTray').onchange=e=>{state.trayFile=e.target.files[0]||null;$('trayLbl').textContent=state.trayFile?'✓ '+state.trayFile.name:'تلقائي من أول ملصق'};
+let dragN=0;
+addEventListener('dragenter',e=>{e.preventDefault();dragN++;document.body.classList.add('dragging')});
+addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;document.body.classList.remove('dragging')}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dragN=0;document.body.classList.remove('dragging');if(!state.busy&&e.dataTransfer.files.length)handleList(e.dataTransfer.files)});
+function freeItem(it){URL.revokeObjectURL(it.url);if(it._bmp&&it._bmp.close)it._bmp.close();it._bmp=null;it._still=null}
+$('btnClear').onclick=()=>{if(state.busy)return;state.items.forEach(freeItem);state.items=[];state.sel=-1;$('results').replaceChildren();progress(0);say('تم مسح كل الملفات.');renderGrid();schedulePreview()};
+
+function stats(){const o=opts(),c={image:0,video:0,anim:0};state.items.forEach(i=>c[i.kind]++);const st=c.image,an=c.video+c.anim,snd=state.items.filter(i=>i.audio.mode!=='none').length;
+  const packs=Math.ceil(st/o.perPack)+Math.ceil(an/o.perPack);
+  $('stats').textContent=state.items.length?`${state.items.length} ملف: ${st} ثابت · ${an} متحرك · ${snd} بصوت — ≈ ${packs} حزمة`:'لا توجد ملفات بعد.';
+  $('btnBuild').disabled=!state.items.length||state.busy||!hasWebP}
+function renderGrid(){const g=$('media');g.replaceChildren();
+  if(!state.items.length)g.append(el('div','empty','ستظهر ملصقاتك هنا'));
+  state.items.forEach((it,i)=>{const d=el('button','card');d.type='button';d.onclick=()=>openEditor(i);const th=el('div','thumb');
+    if(it.thumb){const im=el('img');im.src=it.thumb;im.loading='lazy';im.alt='';th.append(im)}else th.append(el('span','',it.thumb===''?'⚠️':'⏳'));
+    th.append(el('span','badge '+it.kind,KLABEL[it.kind]));if(it.audio.mode!=='none')th.append(el('span','snd','🔊'));if(it.kind==='video'&&it.duration)th.append(el('span','dur',fmt(it.duration)));
+    d.append(th,el('small','',`${i+1}. ${it.caption||it.name}`));g.append(d)});stats()}
+
+/* ---------- Previews ---------- */
+const cache=[];
+function remember(it){const i=cache.indexOf(it);if(i>=0)cache.splice(i,1);cache.push(it);while(cache.length>6){const o=cache.shift();if(o._bmp&&o._bmp.close)o._bmp.close();o._bmp=null;o._still=null}}
+async function stillOf(it){remember(it);
+  if(it.kind==='video'){const t=it.trimStart||0;if(it._still&&it._still.t===t)return it._still.c;const c=await serial(()=>grabFrame(it,t));it._still={t,c};return c}
+  if(it._bmp)return it._bmp;
+  if(it.kind==='anim'&&hasDecoder){try{const dec=new ImageDecoder({data:await it.file.arrayBuffer(),type:it.file.type||mimeOf(it.name)});const{image}=await dec.decode({frameIndex:0});const c=mk(image.displayWidth,image.displayHeight);c.getContext('2d').drawImage(image,0,0);image.close();dec.close();return it._bmp=c}catch(e){}}
+  return it._bmp=await loadBitmap(it.file)}
+let pvT=0,pvChain=Promise.resolve();
+function schedulePreview(){clearTimeout(pvT);pvT=setTimeout(()=>{pvChain=pvChain.then(doPreviews).catch(()=>{})},110)}
+async function doPreviews(){const o=opts();
+  if($('ed').open&&state.items[edIdx]){const it=state.items[edIdx];try{render($('edCanvas'),await stillOf(it),o,it.caption)}catch(e){}}
+  const it=state.items[state.sel]||state.items[0],c=$('stylePrev');
+  if(!it){c.getContext('2d').clearRect(0,0,S,S);return}try{render(c,await stillOf(it),o,it.caption)}catch(e){}}
+
+/* ---------- Editor ---------- */
+let edIdx=-1,playT=0;const cur=()=>state.items[edIdx];
+function openEditor(i){if(state.busy)return;edIdx=i;state.sel=i;fillEditor();if(!$('ed').open)$('ed').showModal()}
+function fillEditor(){const it=cur();if(!it)return;stopPlay();
+  $('edTitle').textContent=`${edIdx+1} / ${state.items.length} — ${KLABEL[it.kind]}`;$('edCaption').value=it.caption;$('edEmoji').value=it.emojis;
+  const isV=it.kind==='video';$('edVideoBox').hidden=!isV;$('edClip').hidden=!isV;
+  if(isV){const d=it.duration||10;$('edStart').max=Math.max(0,d-.3).toFixed(2);$('edStart').value=it.trimStart;$('edLen').value=clipLenOf(it,opts());const v=$('edVideo');if(v._id!==it.id){v.src=it.url;v._id=it.id}}
+  $('edAudioMode').querySelector('[value=original]').disabled=!isV;if(!isV&&it.audio.mode==='original')it.audio.mode='none';
+  $('edAudioMode').value=it.audio.mode;$('edAudioName').textContent=it.audio.file?it.audio.file.name:'لم يُختر ملف';$('edAudioStart').value=it.audio.start;
+  $('edAudioMax').textContent=audioMax(it)===5?'5 ثوانٍ (ملصق من فيديو/متحرك)':'10 ثوانٍ (ملصق من صورة)';edLabels();schedulePreview()}
+function edLabels(){const it=cur();if(!it)return;$('edStartV').textContent=fmt(it.trimStart);$('edLenV').textContent=fmt(clipLenOf(it,opts()));$('edAudioFileBox').hidden=$('edAudioStartBox').hidden=it.audio.mode!=='file'}
+$('edCaption').oninput=e=>{cur().caption=e.target.value.trim();schedulePreview();clearTimeout(window._g);window._g=setTimeout(renderGrid,400)};
+$('edEmoji').oninput=e=>cur().emojis=e.target.value;
+$('edStart').oninput=e=>{const it=cur();it.trimStart=+e.target.value;$('edVideo').currentTime=it.trimStart;edLabels();schedulePreview()};
+$('edLen').oninput=e=>{cur().trimLen=+e.target.value;edLabels()};
+$('edAudioMode').onchange=e=>{cur().audio.mode=e.target.value;edLabels();renderGrid()};
+$('edAudioFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const it=cur();it.audio.file=f;it.audio.mode='file';$('edAudioMode').value='file';$('edAudioName').textContent=f.name;edLabels();renderGrid()};
+$('edAudioStart').oninput=e=>cur().audio.start=Math.max(0,+e.target.value||0);
+$('edPrev').onclick=()=>{if(edIdx>0){edIdx--;state.sel=edIdx;fillEditor()}};
+$('edNext').onclick=()=>{if(edIdx<state.items.length-1){edIdx++;state.sel=edIdx;fillEditor()}};
+$('edClose').onclick=()=>$('ed').close();
+$('ed').addEventListener('close',()=>{stopPlay();renderGrid();schedulePreview()});
+$('edUp').onclick=()=>{if(edIdx>0){const a=state.items;[a[edIdx-1],a[edIdx]]=[a[edIdx],a[edIdx-1]];edIdx--;state.sel=edIdx;fillEditor();renderGrid()}};
+$('edDown').onclick=()=>{const a=state.items;if(edIdx<a.length-1){[a[edIdx+1],a[edIdx]]=[a[edIdx],a[edIdx+1]];edIdx++;state.sel=edIdx;fillEditor();renderGrid()}};
+$('edDel').onclick=()=>{const it=cur();freeItem(it);state.items.splice(edIdx,1);if(!state.items.length){$('ed').close();state.sel=-1}else{edIdx=Math.min(edIdx,state.items.length-1);state.sel=edIdx;fillEditor()}renderGrid()};
+let audioUrl=null;
+function stopPlay(){clearTimeout(playT);$('edVideo').pause();$('edAudio').pause()}
+$('edPlay').onclick=async()=>{const it=cur(),o=opts();stopPlay();
+  const len=it.kind==='video'?clipLenOf(it,o):audioMax(it),v=$('edVideo'),a=$('edAudio');
+  try{if(it.kind==='video'){v.muted=it.audio.mode!=='original';v.currentTime=it.trimStart;await v.play()}
+    if(it.audio.mode==='file'&&it.audio.file){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(it.audio.file);a.src=audioUrl;a.currentTime=it.audio.start||0;await a.play()}
+    else if(it.kind!=='video'){say('لا يوجد صوت لهذا الملصق. اختر ملفًا صوتيًا.');return}
+    playT=setTimeout(stopPlay,Math.min(len,it.audio.mode!=='none'&&it.kind==='video'?5:len)*1000)}catch(e){say('تعذّر التشغيل: '+e.message)}};
+$('edClip').onclick=async()=>{const it=cur();const b=$('edClip');b.disabled=true;const old=b.textContent;b.textContent='⏺ جارٍ التسجيل…';
+  try{await exportClip(it);say('تم تصدير المقطع. اختره من المعرض داخل «إنشاء ملصق» في واتساب ثم أضف الصوت.')}catch(e){say('تعذّر تصدير المقطع: '+e.message)}finally{b.disabled=false;b.textContent=old}};
+async function exportClip(it){
+  if(!('MediaRecorder'in window))throw Error('المتصفح لا يدعم التسجيل');
+  const len=Math.min(5,clipLenOf(it,opts())),v=document.createElement('video');v.playsInline=true;v.preload='auto';
+  await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(Error('تعذّر فتح الفيديو'));v.src=it.url});
+  const w=v.videoWidth,h=v.videoHeight,sc=Math.min(1,1080/Math.max(w,h)),c=mk(Math.max(2,Math.round(w*sc)&~1),Math.max(2,Math.round(h*sc)&~1)),cx=c.getContext('2d');
+  const ac=new AudioContext(),dest=ac.createMediaStreamDestination();
+  if(it.audio.mode==='original')ac.createMediaElementSource(v).connect(dest);else v.muted=true;
+  let extra=null;if(it.audio.mode==='file'&&it.audio.file){extra=new Audio(URL.createObjectURL(it.audio.file));await new Promise(r=>{extra.oncanplay=r;extra.onerror=r});extra.currentTime=it.audio.start||0;ac.createMediaElementSource(extra).connect(dest)}
+  const stream=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+  const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime)throw Error('لا توجد صيغة تسجيل مدعومة');
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  await seek(v,it.trimStart);cx.drawImage(v,0,0,c.width,c.height);await ac.resume();const stopped=new Promise(r=>rec.onstop=r);
+  rec.start(250);await v.play();if(extra)await extra.play();const t0=performance.now();
+  await new Promise(res=>{const loop=()=>{cx.drawImage(v,0,0,c.width,c.height);if(performance.now()-t0>=len*1000||v.ended)res();else requestAnimationFrame(loop)};loop()});
+  v.pause();if(extra){extra.pause();URL.revokeObjectURL(extra.src)}rec.stop();await stopped;ac.close();
+  const ext=mime.includes('mp4')?'mp4':'webm';download(new Blob(chunks,{type:mime.split(';')[0]}),safeName(baseName(it.name))+'_sticker_clip.'+ext)}
+
+/* ---------- Build ---------- */
+function emojisOf(s,def){const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(s||'')].map(x=>x.segment):[...(s||'')];
+  let e=seg.filter(g=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g)).slice(0,3);if(!e.length&&def!==undefined)e=emojisOf(def);if(!e.length)e=['😀'];return e}
+function trayCanvas(src){const c=mk(96);c.getContext('2d').drawImage(src,0,0,96,96);return c}
+function split(arr,n){const out=[];for(let i=0;i<arr.length;i+=n)out.push(arr.slice(i,i+n));if(out.length>1){const l=out[out.length-1],p=out[out.length-2];while(l.length<3&&p.length>3)l.unshift(p.pop())}return out}
+function download(blob,name){if(APP){appSave(blob,name).then(p=>say('✅ حُفظ في: '+p)).catch(e=>say('تعذّر الحفظ: '+e.message));return}const u=URL.createObjectURL(blob),a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function dlButton(blob,name,label,primary){const u=URL.createObjectURL(blob);state.urls.push(u);const a=el('a','btn small'+(primary?'':' sec'),label);a.href=u;a.download=name;return a}
+const kb=n=>(n/1024).toFixed(0)+'KB',mb=n=>(n/1048576).toFixed(1)+'MB';
+$('btnCancel').onclick=()=>{state.cancel=true;say('جارٍ الإيقاف…')};
+$('btnBuild').onclick=async()=>{
+  if(state.busy||!state.items.length)return;if($('ed').open)$('ed').close();
+  state.busy=true;state.cancel=false;$('btnCancel').hidden=false;stats();state.urls.forEach(u=>URL.revokeObjectURL(u));state.urls=[];$('results').replaceChildren();
+  const o=opts(),items=state.items.slice(),out=[],errs=[],def=$('defEmoji').value,t0=performance.now();
+  try{
+    for(let i=0;i<items.length;i++){if(state.cancel)break;const it=items[i],pre=`(${i+1}/${items.length}) `,base=i/items.length*90,span=90/items.length;
+      const step=(msg,f=0)=>{say(pre+msg+' — '+it.name);progress(base+span*f)};
+      try{const e={it,emojis:emojisOf(it.emojis,def),alt:(it.caption||baseName(it.name)).slice(0,120)};
+        if(it.kind==='image'){step('تجهيز صورة');const src=await loadBitmap(it.file),c=mk(S);render(c,src,o,it.caption);if(src.close)src.close();const r=await encStatic(c);Object.assign(e,{kind:'static',data:r.data,over:r.over,tray:trayCanvas(c)})}
+        else{step('التقاط الإطارات');const frames=it.kind==='video'?await videoFrames(it,o,f=>step('التقاط الإطارات',f*.5)):await decoderFrames(it,o,f=>step('فك الإطارات',f*.5));
+          if(state.cancel){frames.forEach(f=>f.bmp.close());break}
+          if(frames.length<2){const c=mk(S);c.getContext('2d').drawImage(frames[0].bmp,0,0);const r=await encStatic(c);Object.assign(e,{kind:'static',data:r.data,over:r.over,tray:trayCanvas(c)})}
+          else{const r=await encAnim(frames,f=>step('ضغط الحركة إلى ≤500KB',.5+f*.5));Object.assign(e,{kind:'anim',data:r.data,over:r.over,tray:trayCanvas(frames[0].bmp)})}
+          frames.forEach(f=>f.bmp.close())}
+        if(e.over)errs.push(`${it.name}: الحجم ${kb(e.data.length)} أكبر من حد واتساب رغم الضغط؛ جرّب مدة أقصر.`);
+        try{step('استخراج الصوت',1);e.sound=await makeSound(it,o)}catch(err){if(it.audio.mode!=='none')errs.push(`${it.name}: لم يُستخرج الصوت (${err.message})`)}
+        out.push(e)}catch(err){errs.push(`${it.name}: ${err.message}`)}
+      await sleep(0)}
+    if(!out.length)throw Error('لم يتم تجهيز أي ملصق.');
+    say('تجميع الحزم…');progress(93);
+    const name=$('packName').value.trim()||'ملصقاتي',author=$('author').value.trim()||'Me',desc=$('description').value.trim(),stamp=Date.now().toString(36);
+    let customTray=null;if(state.trayFile){try{const b=await loadBitmap(state.trayFile),c=mk(96),k=Math.min(96/(b.width||b.naturalWidth),96/(b.height||b.naturalHeight)),w=(b.width||b.naturalWidth)*k,h=(b.height||b.naturalHeight)*k;c.getContext('2d').drawImage(b,(96-w)/2,(96-h)/2,w,h);customTray=c}catch(e){errs.push('أيقونة الحزمة: '+e.message)}}
+    const groups=[];const st=split(out.filter(e=>e.kind==='static'),o.perPack),an=split(out.filter(e=>e.kind==='anim'),o.perPack);
+    st.forEach((s,i)=>groups.push({animated:false,stickers:s,name:st.length>1||an.length?`${name} ${i+1}`:name}));
+    an.forEach((s,i)=>groups.push({animated:true,stickers:s,name:`${name} متحركة${an.length>1?' '+(i+1):''}`}));
+    const master=[],packsJson=[],soundsJson=[];
+    for(let gi=0;gi<groups.length;gi++){const g=groups[gi],id=`pack_${String(gi+1).padStart(2,'0')}${g.animated?'_anim':''}_${stamp}`,folder=`packs/${String(gi+1).padStart(2,'0')}_${safeName(g.name)}`;
+      g.id=id;g.folder=folder;const tb=await toBlob(customTray||g.stickers[0].tray,'image/png');g.trayData=new Uint8Array(await tb.arrayBuffer());
+      g.files=g.stickers.map((s,j)=>({name:`${String(j+1).padStart(2,'0')}.webp`,data:s.data}));
+      master.push({name:`${folder}/tray.png`,data:g.trayData},...g.files.map(f=>({name:`${folder}/${f.name}`,data:f.data})));
+      g.stickers.forEach((s,j)=>{if(s.sound){const fn=`sounds/${String(gi+1).padStart(2,'0')}_${String(j+1).padStart(2,'0')}.wav`;master.push({name:fn,data:s.sound.data});soundsJson.push({pack:g.name,sticker:`${folder}/${g.files[j].name}`,sound:fn,seconds:+s.sound.len.toFixed(2),source:s.it.name})}});
+      packsJson.push({identifier:id,name:g.name.slice(0,128),publisher:author.slice(0,128),tray_image_file:'tray.png',image_data_version:'1',avoid_cache:false,publisher_email:'',publisher_website:'',privacy_policy_website:'',license_agreement_website:'',animated_sticker_pack:g.animated,stickers:g.stickers.map((s,j)=>({image_file:g.files[j].name,emojis:s.emojis,accessibility_text:s.alt}))});
+      g.wast=makeZip([{name:'title.txt',data:g.name},{name:'author.txt',data:author},{name:'pack.json',data:JSON.stringify(packsJson[packsJson.length-1])},{name:'tray.png',data:g.trayData},...g.files]);
+      master.push({name:`wastickers/${String(gi+1).padStart(2,'0')}_${safeName(g.name)}.wastickers`,data:new Uint8Array(await g.wast.arrayBuffer())})}
+    const readme=`اسم الحزمة: ${name}\nالمنشئ: ${author}\nالوصف: ${desc}\nعدد الملصقات: ${out.length} في ${groups.length} حزمة\n\nالمحتويات:\n- packs/ : كل حزمة في مجلد (ملصقات WebP 512×512 + tray.png 96×96)\n- wastickers/ : ملف .wastickers لكل حزمة لاستيراده في تطبيقات الملصقات\n- contents.json : بيانات الحزم بصيغة تطبيق ملصقات واتساب الرسمي (لمن يبني تطبيقًا)\n- sounds/ : ملفات صوت WAV لكل ملصق بصوت + sounds.json يربط الصوت بالملصق\n\nالملصقات الصوتية: افتح واتساب ← دردشة ← الملصقات ← إنشاء ملصق ← اختر الفيديو ← زر الصوت ← اختر ملف الصوت المناسب من sounds.\n(حتى 5 ثوانٍ للملصق المصنوع من فيديو، 10 ثوانٍ من صورة حسب التقارير.)\n`;
+    master.unshift({name:'README_AR.txt',data:readme},{name:'contents.json',data:JSON.stringify({android_play_store_link:'',ios_app_store_link:'',sticker_packs:packsJson},null,2)});
+    if(soundsJson.length)master.splice(2,0,{name:'sounds.json',data:JSON.stringify(soundsJson,null,2)});
+    const zip=makeZip(master);progress(100);
+    const R=$('results'),top=el('div','actions');top.append(dlButton(zip,safeName(name)+'_stickers.zip',`⬇️ تنزيل كل شيء ZIP (${mb(zip.size)})`,true));R.append(top);
+    for(const g of groups){const row=el('div','pack'),info=el('div');info.append(el('b','',`${g.animated?'🎞️':'🖼️'} ${g.name}`),el('br'),el('span','',`${g.stickers.length} ملصق${g.animated?' متحرك':' ثابت'}${g.stickers.length<3?' — ⚠️ أقل من 3، واتساب يرفضها: أضف ملصقات':''}${g.stickers.some(s=>s.sound)?` · 🔊 ${g.stickers.filter(s=>s.sound).length} صوت`:''}`));
+      const acts=el('div','row');if(APP){const b=el('button','btn small','➕ أضف إلى واتساب');b.onclick=()=>appAddGroup(g,b);acts.append(b)}acts.append(dlButton(g.wast,`${safeName(g.name)}.wastickers`,'⬇️ .wastickers'));row.append(info,acts);R.append(row)}
+    if(APP){const all=el('button','btn small','➕ أضف كل الحزم إلى واتساب');all.onclick=()=>{addQueue.push(...groups);all.disabled=true;nextAdd()};top.prepend(all)}
+    if(errs.length){const e=el('div','errs');e.textContent='ملاحظات:\n• '+errs.join('\n• ');R.append(e)}
+    say(`${state.cancel?'أُوقف — ':''}✅ تم تجهيز ${out.length} ملصقًا في ${groups.length} حزمة خلال ${((performance.now()-t0)/1000).toFixed(0)} ثانية.`)}
+  catch(err){say('حدث خطأ: '+err.message);if(errs.length){const e=el('div','errs');e.textContent='• '+errs.join('\n• ');$('results').append(e)}}
+  finally{state.busy=false;state.cancel=false;$('btnCancel').hidden=true;stats()}};
+renderGrid();
+
+/* ---------- Android app bridge ---------- */
+const APP=window.Android&&typeof window.Android.begin==='function'?window.Android:null;
+const cbs={};let cbN=0,addQueue=[],addedMap={};
+async function sendBlob(blob){const t=APP.begin(),CH=786432;
+  for(let o=0;o<blob.size;o+=CH){const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>rej(r.error);r.readAsDataURL(blob.slice(o,o+CH))});if(!APP.chunk(t,b64))throw Error('فشل نقل الملف إلى التطبيق')}return t}
+function waitCb(){const id='c'+(++cbN);return[id,new Promise(r=>cbs[id]=r)]}
+async function appImport(blob){const t=await sendBlob(blob),[id,p]=waitCb();APP.finishPack(t,id);const r=await p;if(!r.ok)throw Error(r.error);return r.packs}
+async function appSave(blob,name){const t=await sendBlob(blob),[id,p]=waitCb();APP.finishFile(t,name,blob.type||'',id);const r=await p;if(!r.ok)throw Error(r.error);return r.path}
+async function appAddGroup(g,btn){
+  if(btn){btn.disabled=true;btn.textContent='⏳ جارٍ الحفظ…'}
+  try{if(!g.appIds){const ps=await appImport(g.wast);g.appIds=ps.map(p=>p.id)}renderLib();if(btn)btn.textContent='📲 افتح واتساب…';APP.addToWhatsApp(g.appIds[0],'')}
+  catch(e){say('تعذّر إضافة الحزمة: '+e.message);if(btn){btn.disabled=false;btn.textContent='➕ أضف إلى واتساب'}addQueue=[]}}
+function nextAdd(){const g=addQueue.shift();if(g)appAddGroup(g,null)}
+function banner(html,cls,actions){const b=el('div','banner '+(cls||''));const t=el('div');t.innerHTML=html;b.append(t);const r=el('div','row');(actions||[]).forEach(a=>r.append(a));const x=el('button','btn sec small','✕');x.onclick=()=>b.remove();r.append(x);b.append(r);$('banners').append(b);return b}
+function renderLib(){if(!APP)return;let list=[];try{list=JSON.parse(APP.listPacks())}catch(e){}
+  const L=$('lib');L.replaceChildren();if(!list.length){L.append(el('div','empty','لا توجد حزم بعد. أنشئ حزمة بالأسفل أو افتح ملف .wastickers بالتطبيق.'));return}
+  for(const p of list){const it=el('div','libItem'),im=el('img','tray');im.src=p.tray;im.alt='';const m=el('div','meta'),nm=el('b','',p.name);
+    const tags=el('span','',`${p.count} ملصق · ${p.animated?'متحركة':'ثابتة'}`);if(p.source==='repo')tags.append(el('span','tag','من التحديثات'));if(addedMap[p.id])tags.append(el('span','tag ok','✓ في واتساب'));
+    const th=el('div','th');(p.thumbs||[]).forEach(u=>{const i=el('img');i.src=u;i.loading='lazy';i.alt='';th.append(i)});m.append(nm,tags,th);
+    const a=el('div','acts'),add=el('button','btn small',addedMap[p.id]?'↻ تحديث في واتساب':'➕ أضف');add.onclick=()=>APP.addToWhatsApp(p.id,'');
+    const del=el('button','btn danger small','حذف');del.onclick=()=>{if(confirm('حذف «'+p.name+'» من التطبيق؟ ستختفي من واتساب أيضًا.')){APP.deletePack(p.id);renderLib()}};
+    a.append(add,del);it.append(im,m,a);L.append(it)}
+  APP.checkAdded(JSON.stringify(list.map(p=>p.id)))}
+window.__appEvent=raw=>{let e;try{e=typeof raw==='string'?JSON.parse(raw):raw}catch(_){return}
+  switch(e.type){
+    case 'cb':{const f=cbs[e.cb];delete cbs[e.cb];f&&f(e);break}
+    case 'added':{let ch=false;for(const k in e.map){if(!!addedMap[k]!==e.map[k])ch=true;addedMap[k]=e.map[k]}if(ch)renderLib();break}
+    case 'addResult':{if(e.ok)say('✅ أُضيفت الحزمة إلى واتساب.');else if(e.cancelled)say('أُلغيت الإضافة.');else say('رفض واتساب الحزمة: '+(e.error||'سبب غير معروف'));
+      document.querySelectorAll('#results .btn[disabled]').forEach(b=>{if(/واتساب…/.test(b.textContent)){b.disabled=false;b.textContent=e.ok?'✓ أُضيفت — أضف مجددًا':'➕ أضف إلى واتساب'}});
+      renderLib();if(addQueue.length)setTimeout(nextAdd,600);break}
+    case 'imported':{renderLib();const n=e.packs.length;banner(`📥 استوردت ${n} حزمة: ${e.packs.map(p=>p.name).join('، ')}`,'',[Object.assign(el('button','btn small','➕ أضف إلى واتساب'),{onclick:()=>APP.addToWhatsApp(e.packs[0].id,'')})]);break}
+    case 'shared':{Promise.all(e.files.map(async f=>{const b=await (await fetch(f.url)).blob();return new File([b],f.name,{type:f.type||b.type})})).then(fs=>{addFiles(fs);$('media').scrollIntoView({behavior:'smooth'})}).catch(err=>say('تعذّر استلام الملفات: '+err.message));break}
+    case 'update':{
+      if(!e.ok){$('appInfo').textContent+=' · تعذّر التحقق من التحديثات الآن';break}
+      if(e.studioUpdated)banner('🔄 <b>وصل تحديث جديد للأداة</b> (بدون تنزيل التطبيق من جديد).','',[Object.assign(el('button','btn small','تطبيق الآن'),{onclick:()=>APP.reload()})]);
+      if(e.packsAdded&&e.packsAdded.length){renderLib();banner(`🎁 وصلت ${e.packsAdded.length} حزمة جديدة/محدّثة: ${e.packsAdded.map(p=>p.name).join('، ')}`)}
+      if(e.studioNeedsApk||e.apk)banner('⬆️ يوجد إصدار جديد من التطبيق نفسه (تحديث نادر للأجزاء الأساسية).','warn',e.apk?[Object.assign(el('button','btn small','عرض'),{onclick:()=>APP.openUrl(e.apk.url)})]:[]);
+      if(e.errors)console.warn(e.errors);
+      if(e._manual&&!e.studioUpdated&&!(e.packsAdded||[]).length)say('لا توجد تحديثات جديدة — لديك آخر نسخة.');break}
+    case 'error':say(e.message);banner('⚠️ '+e.message.replace(/</g,'&lt;'),'warn');break}};
+if(APP){document.body.classList.add('app');
+  document.addEventListener('click',async ev=>{const a=ev.target.closest&&ev.target.closest('a[download]');if(!a)return;ev.preventDefault();
+    try{say('جارٍ الحفظ…');const b=await (await fetch(a.href)).blob();say('✅ حُفظ في: '+await appSave(b,a.download))}catch(err){say('تعذّر الحفظ: '+err.message)}},true);
+  let manual=false;$('btnUpd').onclick=()=>{manual=true;say('جارٍ التحقق من التحديثات…');APP.checkUpdates()};
+  const orig=window.__appEvent;window.__appEvent=raw=>{let e;try{e=JSON.parse(raw)}catch(_){return orig(raw)}if(e.type==='update'&&manual){e._manual=true;manual=false}orig(e)};
+  $('btnLibRefresh').onclick=renderLib;
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderLib()});
+  try{const i=JSON.parse(APP.info());$('appInfo').textContent=`إصدار التطبيق ${i.versionName}${i.whatsapp||i.business?'':' · ⚠️ واتساب غير مثبت'}`}catch(e){}
+  renderLib();APP.ready()}
+})();
+</script>
+</body>
+</html>

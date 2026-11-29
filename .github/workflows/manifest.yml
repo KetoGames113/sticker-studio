@@ -1,0 +1,25 @@
+name: OTA update manifest
+# Runs when the studio or packs change. The app downloads only the changed files — no new APK needed.
+on:
+  push:
+    branches: [main]
+    paths: ['studio/**', 'packs/**', 'scripts/make_manifest.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: manifest, cancel-in-progress: false }
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/make_manifest.py
+      - name: Commit manifest
+        run: |
+          if git diff --quiet -- manifest.json && git ls-files --error-unmatch manifest.json >/dev/null 2>&1; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Update OTA manifest [skip ci]"
+          git pull --rebase origin main
+          git push

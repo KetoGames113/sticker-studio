@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+def vc = (System.getenv('VERSION_CODE') ?: '1') as int
+def ks = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'com.ketogames.stickerstudio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.ketogames.stickerstudio'
+        minSdk 24
+        targetSdk 34
+        versionCode vc
+        versionName "1.0.${vc}"
+        buildConfigField 'String', 'REPO', '"KetoGames113/sticker-studio"'
+        buildConfigField 'String', 'AUTHORITY', '"com.ketogames.stickerstudio.stickercontentprovider"'
+        manifestPlaceholders = [contentProviderAuthority: 'com.ketogames.stickerstudio.stickercontentprovider']
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    sourceSets {
+        main { assets.srcDirs += ['../studio'] }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
