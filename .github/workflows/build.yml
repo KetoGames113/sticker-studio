@@ -22,8 +22,8 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::أضف السر KEYSTORE_PASSWORD في Settings > Secrets and variables > Actions" | tee -a build.log
-            exit 1
+            echo "NO_KEY=1" >> "$GITHUB_ENV"
+            exit 0
           fi
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/release.jks.enc -out "$RUNNER_TEMP/release.jks" -pass env:KEYSTORE_PASSWORD
           echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
@@ -35,6 +35,12 @@ jobs:
           KEY_ALIAS: stickerstudio
         run: |
           set -o pipefail
+          if [ "$NO_KEY" = "1" ]; then
+            gradle --no-daemon assembleDebug 2>&1 | tee -a build.log
+            echo "TEST BUILD OK — add the KEYSTORE_PASSWORD secret (Settings > Secrets and variables > Actions) to publish the APK" | tee -a build.log
+            echo "::error::أضف السر KEYSTORE_PASSWORD لنشر التطبيق"
+            exit 1
+          fi
           gradle --no-daemon assembleRelease 2>&1 | tee -a build.log
       - name: Rename
         run: cp app/build/outputs/apk/release/app-release.apk StickerStudio.apk
